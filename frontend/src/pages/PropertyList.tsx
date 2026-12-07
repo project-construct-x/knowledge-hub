@@ -11,10 +11,6 @@ export default function PropertyList() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    loadProperties();
-  }, []);
-
   async function loadProperties() {
     setIsLoading(true);
     try {
@@ -26,6 +22,10 @@ export default function PropertyList() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadProperties();
+  }, []);
 
   async function onDelete(uuid: string) {
     if (confirm("Property wirklich löschen?")) {

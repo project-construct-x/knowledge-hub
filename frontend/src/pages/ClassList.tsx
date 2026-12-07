@@ -13,10 +13,6 @@ export default function ClassList() {
   const [classes, setClasses] = useState<PropertyGroup[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    loadClasses();
-  }, []);
-
   async function loadClasses() {
     setIsLoading(true);
     try {
@@ -28,6 +24,10 @@ export default function ClassList() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadClasses();
+  }, []);
 
   async function onDelete(uuid: string) {
     if (!confirm("Klasse wirklich löschen?")) return;

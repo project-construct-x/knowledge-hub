@@ -11,10 +11,6 @@ export default function PropertyGroupList() {
   const [propertyGroups, setPropertyGroups] = useState<PropertyGroup[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    loadPropertyGroups();
-  }, []);
-
   async function loadPropertyGroups() {
     setIsLoading(true);
     try {
@@ -29,6 +25,10 @@ export default function PropertyGroupList() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadPropertyGroups();
+  }, []);
 
   async function onDelete(uuid: string) {
     if (!confirm("Property Group wirklich löschen?")) return;

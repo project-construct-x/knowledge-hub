@@ -10,10 +10,6 @@ export default function SubUseCaseList() {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    loadData();
-  }, [])
-
   async function loadData() {
     setIsLoading(true);
     try {
@@ -25,6 +21,10 @@ export default function SubUseCaseList() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   async function onDelete(id: number) {
     if (!confirm("Löschen?")) return;
