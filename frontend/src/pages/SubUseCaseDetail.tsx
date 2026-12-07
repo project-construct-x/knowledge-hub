@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useAuth } from "../auth/useAuth.ts";
-import { useParams, useNavigate, useSearchParams, useBlocker } from "react-router-dom";
+import { useParams, useNavigate, useBlocker } from "react-router-dom";
 import {api, ApiError} from "../api/api.ts";
 import type {SubUseCase, Role, UseCase, Transaction, VersionConflictDetail} from "../types.ts";
 import BpmnModelerComponent from "../components/Bpmn/BpmnModelerComponent.tsx";
@@ -49,8 +49,17 @@ export default function SubUseCaseDetail() {
   const { hasWriteAccess } = useAuth();
   const { id } = useParams();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const [item, setItem] = useState<Partial<SubUseCase>>(emptySubUseCase);
+  const [item, setItem] = useState<Partial<SubUseCase>>(
+    () => {
+      // Für neue SubUseCases: useCase_id aus URL-Parameter initialisieren
+      if (id === "new") {
+        const useCaseIdParam = window.location.search.replace("?", "").split("&").find(p => p.startsWith("useCaseId="));
+        const useCaseId = useCaseIdParam ? Number(useCaseIdParam.split("=")[1]) : 0;
+        return { ...emptySubUseCase, useCase_id: useCaseId };
+      }
+      return emptySubUseCase;
+    }
+  );
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("basic");
   const [roles, setRoles] = useState<Role[]>([]);
@@ -86,14 +95,10 @@ export default function SubUseCaseDetail() {
     if (id !== "new") {
       loadSubUseCase();
     } else {
-      const useCase_id = searchParams.get("useCaseId");
-      if (useCase_id) {
-        setItem(prev => ({ ...prev, useCase_id: Number(useCase_id) }));
-      }
       setBpmnXml(emptyDiagram);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, searchParams]);
+  }, [id]);
 
   // Warnung bei ungespeicherten Änderungen im BPMN
   useEffect(() => {

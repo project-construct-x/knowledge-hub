@@ -7,22 +7,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    if (window.location.hash.includes('access_token')) {
-      const params = new URLSearchParams(window.location.hash.substring(1));
-      const accessToken = params.get('access_token');
-      const refreshToken = params.get('refresh_token');
-      const idToken = params.get('id_token');
-      if (accessToken) {
-        localStorage.setItem('access_token', accessToken);
-        if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
-        if (idToken) localStorage.setItem('id_token', idToken);
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-    }
-    initializeAuth();
-  }, []);
-
   const initializeAuth = async () => {
     const token = localStorage.getItem('access_token');
     if (token) {
@@ -73,6 +57,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUser(null);
     window.location.href = `${import.meta.env.VITE_API_URL}/auth/logout${idToken ? `?id_token=${idToken}` : ''}`;
   };
+
+  useEffect(() => {
+    if (window.location.hash.includes('access_token')) {
+      const params = new URLSearchParams(window.location.hash.substring(1));
+      const accessToken = params.get('access_token');
+      const refreshToken = params.get('refresh_token');
+      const idToken = params.get('id_token');
+      if (accessToken) {
+        localStorage.setItem('access_token', accessToken);
+        if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
+        if (idToken) localStorage.setItem('id_token', idToken);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+    initializeAuth();
+  }, []);
 
   const hasWriteAccess = user?.role === 'write';
 

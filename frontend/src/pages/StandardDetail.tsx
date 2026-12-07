@@ -56,15 +56,8 @@ export default function StandardDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchTerm, useCases]);
 
-  useEffect(() => {
-    if (item.useCases && !item.useCase_ids) {
-      setItem(prev => ({
-        ...prev,
-        useCase_ids: prev.useCases?.map(uc => uc.id) ?? [],
-      }));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [item.useCases]);
+  // useCase_ids wird bei Bedarf aus useCases abgeleitet, falls es noch nicht gesetzt ist
+  const effectiveUseCaseIds = item.useCase_ids ?? item.useCases?.map(uc => uc.id) ?? [];
 
   async function loadUseCases() {
     try {
@@ -120,7 +113,7 @@ export default function StandardDetail() {
       reference_URL: item.reference_URL ?? "",
       keywords: item.keywords ?? [],
       description: item.description ?? "",
-      useCase_ids: item.useCase_ids ?? [],
+      useCase_ids: effectiveUseCaseIds,
     };
 
     try {
@@ -150,7 +143,7 @@ export default function StandardDetail() {
   }
 
   function toggleUseCase(useCase: UseCase) {
-    const currentIds = item.useCase_ids ?? [];
+    const currentIds = effectiveUseCaseIds;
     const isSelected = currentIds.includes(useCase.id);
 
     setItem(prev => ({
@@ -169,7 +162,7 @@ export default function StandardDetail() {
     )
   }
 
-  const selectedUseCaseIds = item.useCase_ids ?? [];
+  const selectedUseCaseIds = effectiveUseCaseIds;
 
   const tabs = [
     { id: "basic", label: "Grunddaten", icon: Tags},

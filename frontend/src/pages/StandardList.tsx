@@ -10,10 +10,6 @@ export default function StandardList() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true)
 
-  useEffect(() => {
-    loadData();
-  }, []);
-
   async function loadData() {
     setIsLoading(true);
     try {
@@ -25,6 +21,10 @@ export default function StandardList() {
       setIsLoading(false);
     }
   }
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   async function onDelete(id: number) {
     if (!confirm("Löschen?")) return;
