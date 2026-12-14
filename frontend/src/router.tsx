@@ -21,6 +21,7 @@ import ClassDetail from "./pages/ClassDetail.tsx";
 import UserManagement from "./pages/UserManagement.tsx";
 import OntologyGraph from "./pages/OntologyGraph.tsx";
 import TurtleViewer from "./pages/TurtleViewer";
+import Ontologies from "./pages/Ontologies";
 
 
 export const router = createBrowserRouter([
@@ -163,6 +164,14 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <OntologyGraph />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "ontologies",
+        element: (
+          <ProtectedRoute>
+            <Ontologies />
           </ProtectedRoute>
         ),
       },
