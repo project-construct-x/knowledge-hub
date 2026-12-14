@@ -28,6 +28,7 @@ const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
   propertygroups: FolderTree,
   properties: Tags,
   ontology: Database,
+  ontologies: Boxes,
   standards: BookOpen,
   users: User,
   "api-keys": Key,
@@ -108,7 +109,8 @@ function AppContent() {
         <NavItem to="/classes" label="Klassen" icon="classes" />
         <NavItem to="/propertygroups" label="Merkmalsgruppen" icon="propertygroups" />
         <NavItem to="/properties" label="Merkmale" icon="properties" />
-        <NavItem to="/ontology" label="Ontologie" icon="ontology" />
+        <NavItem to="/ontology" label="Merkmalsbibliothek" icon="ontology" />
+        <NavItem to="/ontologies" label="Ontologien" icon="ontologies" />
         <NavItem to="/turtle-viewer" label="Turtle Viewer" icon="ontology" />
         <NavItem to="/standards" label="Standards" icon="standards" />
 
