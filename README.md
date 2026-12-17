@@ -1,11 +1,13 @@
 # Knowledge Hub
 
-Web-Anwendung zur strukturierten, verknüpften Darstellung der Inhalte aus den Arbeitspaketen 1 und 2 im Projekt **Construct-X**.
+Web-Anwendung zur strukturierten, verknüpften Darstellung und Bearbeitung der Inhalte aus den Arbeitspaketen 1, 2 und 3 im Projekt **Construct-X**.
 
 ## Über das Projekt
 
 Das Repository **knowledge-hub** enthält den Quellcode einer Web-Anwendung, die im Projekt Construct-X eingesetzt wird.  
-Die Anwendung sammelt Inhalte aus den Arbeitspaketen 1 und 2, stellt diese für Projektbeteiligte zusammenhängend und nachvollziehbar dar und ermöglicht deren Bearbeitung.  
+Die Anwendung sammelt Inhalte aus den Arbeitspaketen 1, 2 und 3, stellt diese für Projektbeteiligte zusammenhängend und nachvollziehbar dar und ermöglicht deren Bearbeitung.  
+Bei den Inhalten handelt es sich um Anwendungsfälle, Prozesse, digitale Transaktionen und Ontologien im Bereich der Bauwirtschaft.
+
 Für Authentifizierung und Autorisierung wird **Keycloak** eingesetzt.
 
 Die Entwicklung erfolgt vorwiegend durch das Lehr- und Forschungsgebiet **Digitales Planen, Bauen und Betreiben** der **Bergischen Universität Wuppertal**.
